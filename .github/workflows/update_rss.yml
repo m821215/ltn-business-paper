@@ -1,36 +1,6 @@
 name: Update LTN All Paper RSS
 
 on:
-  schedule:
-    # 【階段一】跨夜延遲補償區（JST 21:14 ~ 23:49 / TWN 20:14 ~ 22:49）
-    - cron: '14 12 * * *'   # JST 21:14 / TWN 20:14
-    - cron: '52 12 * * *'   # JST 21:52 / TWN 20:52
-    - cron: '29 13 * * *'   # JST 22:29 / TWN 21:29
-    - cron: '08 14 * * *'   # JST 23:08 / TWN 22:08
-    - cron: '49 14 * * *'   # JST 23:49 / TWN 22:49
-
-    # 【階段二】凌晨過渡區（JST 00:37 ~ 04:43 / TWN 23:37 ~ 03:43）
-    - cron: '37 15 * * *'   # JST 00:37 / TWN 23:37
-    - cron: '19 16 * * *'   # JST 01:19 / TWN 00:19
-    - cron: '44 17 * * *'   # JST 02:44 / TWN 01:44
-    - cron: '28 18 * * *'   # JST 03:28 / TWN 02:28
-    - cron: '43 19 * * *'   # JST 04:43 / TWN 03:43
-
-    # 【階段三】核心黃金區高密度抗丟包（JST 05:17 ~ 07:12 / TWN 04:17 ~ 06:12，每 15~20 分鐘一班）
-    - cron: '17 20 * * *'   # JST 05:17 / TWN 04:17
-    - cron: '38 20 * * *'   # JST 05:38 / TWN 04:38
-    - cron: '56 20 * * *'   # JST 05:56 / TWN 04:56
-    - cron: '14 21 * * *'   # JST 06:14 / TWN 05:14
-    - cron: '33 21 * * *'   # JST 06:33 / TWN 05:33
-    - cron: '52 21 * * *'   # JST 06:52 / TWN 05:52
-    - cron: '12 22 * * *'   # JST 07:12 / TWN 06:12
-
-    # 【階段四】上午防漏全時段備援（JST 07:41 ~ 10:35 / TWN 06:41 ~ 09:35）
-    - cron: '41 22 * * *'   # JST 07:41 / TWN 06:41
-    - cron: '13 23 * * *'   # JST 08:13 / TWN 07:13
-    - cron: '48 23 * * *'   # JST 08:48 / TWN 07:48
-    - cron: '22 0 * * *'    # JST 09:22 / TWN 08:22
-    - cron: '35 1 * * *'    # JST 10:35 / TWN 09:35
   workflow_dispatch:
 
 concurrency:
@@ -45,15 +15,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install requests beautifulsoup4
+        run: pip install -q requests beautifulsoup4
 
       - name: Run scraper script
         run: python main.py
